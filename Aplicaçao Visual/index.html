@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DWIS Financial Dashboard – Real-time analytics, revenue tracking, and customer insights" />
+  <title>DWIS – Financial Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+</head>
+<body>
+  <div class="dashboard" id="dashboard">
+
+    <!-- ═══════════ LEFT SIDEBAR ═══════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-profile">
+        <div class="avatar">GH</div>
+        <div class="name">Guy Hawkins</div>
+      </div>
+
+      <div class="sidebar-search" id="searchBar">
+        <span class="material-symbols-rounded icon" style="font-size:16px">search</span>
+        <span>Search...</span>
+        <span class="shortcut">⌘K</span>
+      </div>
+
+      <div class="sidebar-section-label">Dashboards</div>
+      <ul class="sidebar-nav">
+        <li><a href="#" class="active" id="nav-overview">
+          <span class="material-symbols-rounded nav-icon">grid_view</span>Overview
+        </a></li>
+        <li><a href="#" id="nav-ecommerce">
+          <span class="material-symbols-rounded nav-icon">shopping_bag</span>eCommerce
+        </a></li>
+        <li><a href="#" id="nav-analytics">
+          <span class="material-symbols-rounded nav-icon">bar_chart</span>Analytics
+        </a></li>
+        <li><a href="#" id="nav-customers">
+          <span class="material-symbols-rounded nav-icon">group</span>Customers
+        </a></li>
+      </ul>
+
+      <div class="sidebar-section-label">Financeiro</div>
+      <ul class="sidebar-nav">
+        <li><a href="#" id="nav-cashflow">
+          <span class="material-symbols-rounded nav-icon">account_balance</span>Fluxo de Caixa
+        </a></li>
+        <li><a href="#" id="nav-patrimonio">
+          <span class="material-symbols-rounded nav-icon">monitoring</span>Patrimônio
+        </a></li>
+      </ul>
+
+      <div class="sidebar-section-label">Settings</div>
+      <ul class="sidebar-nav">
+        <li><a href="#" id="nav-messages">
+          <span class="material-symbols-rounded nav-icon">mail</span>Messages
+        </a></li>
+        <li><a href="#" id="nav-reviews">
+          <span class="material-symbols-rounded nav-icon">star</span>Customer Reviews
+        </a></li>
+        <li><a href="#" id="nav-settings">
+          <span class="material-symbols-rounded nav-icon">settings</span>Settings
+        </a></li>
+        <li><a href="#" id="nav-help">
+          <span class="material-symbols-rounded nav-icon">help</span>Help Centre
+        </a></li>
+      </ul>
+
+      <div class="sidebar-logo">
+        <div class="logo-dots">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+        DWIS<span style="color:var(--accent-green)">ON</span>
+      </div>
+    </aside>
+
+    <!-- ═══════════ MAIN CONTENT ═══════════ -->
+    <main class="main-content" id="mainContent">
+
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="breadcrumb">
+          <div class="bc-icons">
+            <span class="material-symbols-rounded">layers</span>
+            <span class="material-symbols-rounded">star</span>
+          </div>
+          <span>Dashboards</span>
+          <span class="separator">/</span>
+          <span class="current">Overview</span>
+        </div>
+        <div class="top-bar-actions">
+          <button class="icon-btn" id="btn-moon"><span class="material-symbols-rounded">dark_mode</span></button>
+          <button class="icon-btn" id="btn-clock"><span class="material-symbols-rounded">schedule</span></button>
+          <button class="icon-btn" id="btn-notif"><span class="material-symbols-rounded">notifications</span></button>
+          <button class="icon-btn" id="btn-chat"><span class="material-symbols-rounded">chat</span></button>
+          <button class="icon-btn" id="btn-globe"><span class="material-symbols-rounded">language</span></button>
+        </div>
+      </div>
+
+      <!-- Overview Header -->
+      <div class="overview-header">
+        <h1>Overview</h1>
+        <div class="date-filter" id="dateFilter">
+          Today <span class="material-symbols-rounded" style="font-size:16px">expand_more</span>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card">
+          <div class="kpi-label">Net revenue</div>
+          <div class="kpi-value" data-count="3131021" data-prefix="$">$0</div>
+          <div class="kpi-change positive">
+            <span class="dot"></span>
+            0.4% vs last month
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ARR</div>
+          <div class="kpi-value" data-count="1511121" data-prefix="$">$0</div>
+          <div class="kpi-change positive">
+            <span class="dot"></span>
+            32% vs last quarter
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Quarterly revenue goal</div>
+          <div class="kpi-value" data-count="71" data-suffix="%">0%</div>
+          <div class="kpi-change neutral">Goal: $1.1M</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">New orders</div>
+          <div class="kpi-value" data-count="18221">0</div>
+          <div class="kpi-change positive">
+            <span class="dot"></span>
+            11% vs last quarter
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Row -->
+      <div class="middle-row">
+        <!-- Sales Overview -->
+        <div class="card" id="salesCard">
+          <div class="card-header">
+            <h3>Sales Overview</h3>
+            <button class="menu-btn">⋮</button>
+          </div>
+          <div class="sales-overview-content">
+            <div class="donut-wrapper">
+              <canvas id="donutChart" width="180" height="180"></canvas>
+              <div class="donut-center-text">
+                <div class="value">102k</div>
+                <div class="label">Weekly Visits</div>
+              </div>
+            </div>
+            <div class="sales-details">
+              <div class="sales-total">
+                <div class="sales-icon">$</div>
+                <div class="info">
+                  <div class="lbl">Number of Sales</div>
+                  <div class="val">$71,020</div>
+                </div>
+              </div>
+              <div class="sales-legend">
+                <div class="legend-item">
+                  <span class="legend-dot" style="background:#22c55e"></span>
+                  <span class="legend-label">Electronic</span>
+                  <span class="legend-value">$55,640</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot" style="background:#86efac"></span>
+                  <span class="legend-label">Furniture</span>
+                  <span class="legend-value">$11,420</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot" style="background:#4ade80"></span>
+                  <span class="legend-label">Clothes</span>
+                  <span class="legend-value">$1,840</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot" style="background:#166534"></span>
+                  <span class="legend-label">Shoes</span>
+                  <span class="legend-value">$2,120</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right mini cards column -->
+        <div class="right-mini-cards">
+          <div class="mini-stat-row">
+            <div class="mini-stat">
+              <div class="mini-icon green">
+                <span class="material-symbols-rounded" style="font-size:18px">person_add</span>
+              </div>
+              <div class="mini-label">New customers:</div>
+              <div class="mini-value">862 <span style="color:var(--accent-green);font-size:11px">↑8%</span></div>
+              <div class="mini-sub">Last Week</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-icon blue">
+                <span class="material-symbols-rounded" style="font-size:18px">trending_up</span>
+              </div>
+              <div class="mini-label">Total profit:</div>
+              <div class="mini-value">$25.6k <span style="color:var(--accent-green);font-size:11px">+42%</span></div>
+              <div class="mini-sub">Weekly Profit</div>
+            </div>
+          </div>
+
+          <!-- Total Profit Chart -->
+          <div class="card total-profit-card">
+            <div class="profit-header">
+              <span class="profit-label">Total Profit:</span>
+              <span class="profit-date">1 January, 2024</span>
+            </div>
+            <div class="profit-value" data-count="138755" data-prefix="$">.77</div>
+            <div class="profit-chart">
+              <canvas id="profitChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="bottom-row">
+        <!-- Customer List -->
+        <div class="card" id="customerCard">
+          <div class="card-header">
+            <h3>Customer list</h3>
+            <button class="menu-btn">⋮</button>
+          </div>
+          <table class="customer-table" id="customerTable">
+            <thead>
+              <tr>
+                <th>Name <span class="sort-icon">↕</span></th>
+                <th>Deals <span class="sort-icon">↕</span></th>
+                <th>Total Deal Value <span class="sort-icon">↕</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="customer-info">
+                    <div class="customer-avatar" style="background:linear-gradient(135deg,#22c55e,#166534)">DL</div>
+                    <div>
+                      <div class="customer-name">Danny Liu</div>
+                      <div class="customer-email">danny@gmail.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>1,023</td>
+                <td>$37,431</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="customer-info">
+                    <div class="customer-avatar" style="background:linear-gradient(135deg,#a855f7,#7c3aed)">BD</div>
+                    <div>
+                      <div class="customer-name">Bella Deviant</div>
+                      <div class="customer-email">bella@gmail.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>963</td>
+                <td>$30,423</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="customer-info">
+                    <div class="customer-avatar" style="background:linear-gradient(135deg,#f97316,#ea580c)">DS</div>
+                    <div>
+                      <div class="customer-name">Darrell Steward</div>
+                      <div class="customer-email">darrell@gmail.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>843</td>
+                <td>$28,549</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Premium Plan Card -->
+        <div class="premium-card" id="premiumCard">
+          <div class="premium-badge">
+            <span class="badge-icon material-symbols-rounded" style="font-size:16px">bolt</span>
+            Premium Plane
+          </div>
+          <div class="premium-price">
+            <span class="dollar">$</span>
+            <span class="amount">30</span>
+            <span class="period">Per Month<br/>Per User</span>
+          </div>
+          <p class="premium-desc">Improve your workplace, view and analyze your profits and losses 😊</p>
+          <button class="premium-btn" id="getStartedBtn">
+            Get Started
+            <span class="material-symbols-rounded" style="font-size:18px">star</span>
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ═══════════ CASH FLOW PAGE ═══════════ -->
+    <main class="main-content" id="cashflowContent" style="display:none">
+
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="breadcrumb">
+          <div class="bc-icons">
+            <span class="material-symbols-rounded">layers</span>
+            <span class="material-symbols-rounded">star</span>
+          </div>
+          <span>Financeiro</span>
+          <span class="separator">/</span>
+          <span class="current">Fluxo de Caixa</span>
+        </div>
+        <div class="top-bar-actions">
+          <button class="icon-btn"><span class="material-symbols-rounded">dark_mode</span></button>
+          <button class="icon-btn"><span class="material-symbols-rounded">schedule</span></button>
+          <button class="icon-btn"><span class="material-symbols-rounded">notifications</span></button>
+        </div>
+      </div>
+
+      <!-- Header -->
+      <div class="overview-header">
+        <h1>Fluxo de Caixa</h1>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="cf-ai-indicator">
+            <span class="material-symbols-rounded" style="font-size:16px">smart_toy</span>
+            IA Ativa
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid cf-kpi-grid">
+        <div class="cf-kpi-card positive">
+          <div class="cf-kpi-icon" style="background:rgba(34,197,94,0.15);color:#22c55e">
+            <span class="material-symbols-rounded">trending_up</span>
+          </div>
+          <div class="kpi-label">Renda Total</div>
+          <div class="kpi-value" id="cfKpiIncome">R$ 0,00</div>
+          <div class="kpi-change positive"><span class="dot"></span>Entradas do mês</div>
+        </div>
+        <div class="cf-kpi-card">
+          <div class="cf-kpi-icon" style="background:rgba(249,115,22,0.15);color:#f97316">
+            <span class="material-symbols-rounded">trending_down</span>
+          </div>
+          <div class="kpi-label">Gastos Totais</div>
+          <div class="kpi-value" id="cfKpiExpenses">R$ 0,00</div>
+          <div class="kpi-change neutral">Saídas do mês</div>
+        </div>
+        <div class="cf-kpi-card positive">
+          <div class="cf-kpi-icon" style="background:rgba(34,197,94,0.15);color:#22c55e">
+            <span class="material-symbols-rounded">savings</span>
+          </div>
+          <div class="kpi-label">Economia Líquida</div>
+          <div class="kpi-value" id="cfKpiSavings">R$ 0,00</div>
+          <div class="kpi-change positive" id="cfSavingsRate">0.0% da renda</div>
+        </div>
+      </div>
+
+      <!-- Input Forms Row -->
+      <div class="cf-forms-row">
+        <!-- Income Form -->
+        <div class="card cf-form-card">
+          <div class="card-header">
+            <h3><span class="material-symbols-rounded" style="font-size:18px;color:#22c55e;margin-right:6px">add_circle</span>Adicionar Renda</h3>
+          </div>
+          <form id="cfIncomeForm" class="cf-form">
+            <div class="cf-input-group">
+              <label for="cfIncomeDesc">Descrição</label>
+              <input type="text" id="cfIncomeDesc" placeholder="Ex: Salário, Freelance..." required autocomplete="off" />
+            </div>
+            <div class="cf-input-group">
+              <label for="cfIncomeAmt">Valor (R$)</label>
+              <input type="number" id="cfIncomeAmt" placeholder="0,00" min="0.01" step="0.01" required />
+            </div>
+            <button type="submit" class="cf-submit-btn cf-submit-income">
+              <span class="material-symbols-rounded" style="font-size:18px">add</span>
+              Adicionar Renda
+            </button>
+          </form>
+        </div>
+
+        <!-- Expense Form -->
+        <div class="card cf-form-card">
+          <div class="card-header">
+            <h3><span class="material-symbols-rounded" style="font-size:18px;color:#f97316;margin-right:6px">remove_circle</span>Adicionar Gasto</h3>
+          </div>
+          <form id="cfExpenseForm" class="cf-form">
+            <div class="cf-input-group">
+              <label for="cfExpenseDesc">Descrição</label>
+              <input type="text" id="cfExpenseDesc" placeholder="Ex: Aluguel, Mercado..." required autocomplete="off" />
+            </div>
+            <div id="cfAiPreview" class="cf-ai-preview" style="display:none"></div>
+            <div class="cf-form-row">
+              <div class="cf-input-group" style="flex:1">
+                <label for="cfExpenseAmt">Valor (R$)</label>
+                <input type="number" id="cfExpenseAmt" placeholder="0,00" min="0.01" step="0.01" required />
+              </div>
+              <div class="cf-input-group" style="flex:1">
+                <label for="cfExpenseCat">Categoria</label>
+                <select id="cfExpenseCat">
+                  <option value="auto">🤖 Auto (IA)</option>
+                  <option value="fixo">🔒 Fixo</option>
+                  <option value="variavel">🔄 Variável</option>
+                  <option value="investimento">📈 Investimento</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="cf-submit-btn cf-submit-expense">
+              <span class="material-symbols-rounded" style="font-size:18px">add</span>
+              Adicionar Gasto
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="cf-charts-row">
+        <!-- Donut -->
+        <div class="card cf-chart-card">
+          <div class="card-header">
+            <h3>Distribuição dos Gastos</h3>
+            <button class="menu-btn">⋮</button>
+          </div>
+          <div class="cf-donut-area">
+            <canvas id="cfDonutChart" width="200" height="200"></canvas>
+            <div id="cfCategoryBreakdown" class="cf-category-breakdown"></div>
+          </div>
+        </div>
+
+        <!-- Comparison Bar -->
+        <div class="card cf-chart-card">
+          <div class="card-header">
+            <h3>Gastos vs Investimento</h3>
+            <button class="menu-btn">⋮</button>
+          </div>
+          <div class="cf-comparison-area">
+            <canvas id="cfCompBar"></canvas>
+          </div>
+          <div class="cf-insight-box" id="cfInsightBox">
+            <span class="material-symbols-rounded" style="font-size:16px;color:var(--accent-green)">lightbulb</span>
+            <span>Adicione entradas para ver insights personalizados da IA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction Lists -->
+      <div class="cf-lists-row">
+        <div class="card">
+          <div class="card-header">
+            <h3><span class="material-symbols-rounded" style="font-size:18px;color:#22c55e;margin-right:6px">arrow_downward</span>Rendas</h3>
+          </div>
+          <div id="cfIncomeList" class="cf-entry-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3><span class="material-symbols-rounded" style="font-size:18px;color:#f97316;margin-right:6px">arrow_upward</span>Gastos</h3>
+          </div>
+          <div id="cfExpenseList" class="cf-entry-list"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ═══════════ PATRIMÔNIO PAGE ═══════════ -->
+    <main class="main-content" id="patrimonioContent" style="display:none">
+
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="breadcrumb">
+          <div class="bc-icons">
+            <span class="material-symbols-rounded">layers</span>
+            <span class="material-symbols-rounded">star</span>
+          </div>
+          <span>Financeiro</span>
+          <span class="separator">/</span>
+          <span class="current">Patrimônio</span>
+        </div>
+        <div class="top-bar-actions">
+          <button class="icon-btn"><span class="material-symbols-rounded">dark_mode</span></button>
+          <button class="icon-btn"><span class="material-symbols-rounded">schedule</span></button>
+          <button class="icon-btn"><span class="material-symbols-rounded">notifications</span></button>
+        </div>
+      </div>
+
+      <!-- Header -->
+      <div class="overview-header">
+        <h1>Evolução Patrimonial</h1>
+        <div class="cf-ai-indicator" style="animation-delay:0.5s">
+          <span class="material-symbols-rounded" style="font-size:16px">sync</span>
+          Integrado ao Fluxo de Caixa
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid pt-kpi-grid">
+        <div class="pt-kpi-card">
+          <div class="cf-kpi-icon" style="background:rgba(34,197,94,0.15);color:#22c55e">
+            <span class="material-symbols-rounded">account_balance_wallet</span>
+          </div>
+          <div class="kpi-label">Patrimônio Atual</div>
+          <div class="kpi-value" id="ptKpiPatrimonio">R$ 0,00</div>
+          <div class="kpi-change positive" id="ptKpiAvgGrowth">0.0% / mês</div>
+        </div>
+        <div class="pt-kpi-card">
+          <div class="cf-kpi-icon" style="background:rgba(74,222,128,0.15);color:#4ade80">
+            <span class="material-symbols-rounded">trending_up</span>
+          </div>
+          <div class="kpi-label">Crescimento Total</div>
+          <div class="kpi-value" id="ptKpiGrowth">0.0%</div>
+          <div class="kpi-change positive">Desde o início</div>
+        </div>
+        <div class="pt-kpi-card">
+          <div class="cf-kpi-icon" style="background:rgba(34,197,94,0.15);color:#22c55e">
+            <span class="material-symbols-rounded">savings</span>
+          </div>
+          <div class="kpi-label">Total Aportes</div>
+          <div class="kpi-value" id="ptKpiContrib">R$ 0,00</div>
+          <div class="kpi-change neutral">Acumulado</div>
+        </div>
+        <div class="pt-kpi-card">
+          <div class="cf-kpi-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">
+            <span class="material-symbols-rounded">paid</span>
+          </div>
+          <div class="kpi-label">Total Retornos</div>
+          <div class="kpi-value" id="ptKpiReturn">R$ 0,00</div>
+          <div class="kpi-change neutral">Rendimentos acumulados</div>
+        </div>
+      </div>
+
+      <!-- Growth Chart -->
+      <div class="card pt-chart-card">
+        <div class="card-header">
+          <h3><span class="material-symbols-rounded" style="font-size:18px;color:#22c55e;margin-right:6px">show_chart</span>Evolução do Patrimônio</h3>
+          <button class="menu-btn">⋮</button>
+        </div>
+        <div class="pt-growth-chart-area">
+          <canvas id="ptGrowthChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Input Form + Contrib/Return Chart -->
+      <div class="pt-bottom-row">
+        <!-- Form -->
+        <div class="card pt-form-card">
+          <div class="card-header">
+            <h3><span class="material-symbols-rounded" style="font-size:18px;color:#22c55e;margin-right:6px">edit_note</span>Registro Mensal</h3>
+          </div>
+          <form id="ptEntryForm" class="cf-form">
+            <div class="cf-form-row">
+              <div class="cf-input-group" style="flex:1">
+                <label>Data</label>
+                <div id="ptInputMonth"></div>
+              </div>
+              <div class="cf-input-group" style="flex:1">
+                <label for="ptInputTotal">Patrimônio Total (R$)</label>
+                <input type="number" id="ptInputTotal" placeholder="0,00" min="0" step="0.01" required />
+              </div>
+            </div>
+            <div class="cf-form-row">
+              <div class="cf-input-group" style="flex:1">
+                <label for="ptInputContrib">Aporte (R$)</label>
+                <div class="pt-input-with-btn">
+                  <input type="number" id="ptInputContrib" placeholder="0,00" min="0" step="0.01" />
+                  <button type="button" id="ptAutoFillBtn" class="pt-auto-btn" title="Importar do Fluxo de Caixa">
+                    <span class="material-symbols-rounded" style="font-size:16px">sync</span>
+                  </button>
+                </div>
+              </div>
+              <div class="cf-input-group" style="flex:1">
+                <label for="ptInputReturn">Retorno (R$)</label>
+                <input type="number" id="ptInputReturn" placeholder="0,00" step="0.01" />
+              </div>
+            </div>
+
+            <div class="pt-cashflow-link">
+              <span class="material-symbols-rounded" style="font-size:14px;color:var(--accent-blue)">link</span>
+              Investimentos no Fluxo de Caixa: <strong id="ptCashflowInvest">R$ 0,00</strong>
+            </div>
+
+            <button type="submit" class="cf-submit-btn cf-submit-income">
+              <span class="material-symbols-rounded" style="font-size:18px">save</span>
+              Salvar Registro
+            </button>
+          </form>
+        </div>
+
+        <!-- Contribution vs Return chart + Timeline -->
+        <div class="pt-right-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>Aportes vs Retornos</h3>
+              <div class="pt-legend-inline">
+                <span class="pt-legend-dot" style="background:#22c55e"></span> Aporte
+                <span class="pt-legend-dot" style="background:#a855f7;margin-left:8px"></span> Retorno
+              </div>
+            </div>
+            <div class="pt-contrib-chart-area">
+              <canvas id="ptContribChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card pt-timeline-card">
+            <div class="card-header">
+              <h3><span class="material-symbols-rounded" style="font-size:18px;color:#4ade80;margin-right:6px">history</span>Histórico Mensal</h3>
+            </div>
+            <div id="ptTimeline" class="pt-timeline"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ═══════════ RIGHT PANEL ═══════════ -->
+    <aside class="right-panel" id="rightPanel">
+
+      <!-- Notifications -->
+      <div class="panel-section">
+        <h3>Notifications</h3>
+        <div class="notification-list" id="notifList">
+          <div class="notification-item">
+            <span class="notif-dot" style="background:#22c55e"></span>
+            <div>
+              <div class="notif-text"><strong>56 New users registered.</strong></div>
+              <span class="notif-time">Just now</span>
+            </div>
+          </div>
+          <div class="notification-item">
+            <span class="notif-dot" style="background:#f97316"></span>
+            <div>
+              <div class="notif-text"><strong>132 Orders placed.</strong></div>
+              <span class="notif-time">59 Minutes ago</span>
+            </div>
+          </div>
+          <div class="notification-item">
+            <span class="notif-dot" style="background:#ef4444"></span>
+            <div>
+              <div class="notif-text"><strong>Funds have been withdrawn.</strong></div>
+              <span class="notif-time">12 Hours ago</span>
+            </div>
+          </div>
+          <div class="notification-item">
+            <span class="notif-dot" style="background:#3b82f6"></span>
+            <div>
+              <div class="notif-text"><strong>5 Unread messages.</strong></div>
+              <span class="notif-time">Today, 11:59 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activities -->
+      <div class="panel-section">
+        <h3>Activities</h3>
+        <div class="activity-list" id="activityList">
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">
+              <span class="material-symbols-rounded" style="font-size:14px">palette</span>
+            </div>
+            <div>
+              <div class="activity-text">Changed the style.</div>
+              <span class="activity-time">Just now</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(34,197,94,0.15);color:#22c55e">
+              <span class="material-symbols-rounded" style="font-size:14px">add_circle</span>
+            </div>
+            <div>
+              <div class="activity-text">177 New products added.</div>
+              <span class="activity-time">17 Minutes ago</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(249,115,22,0.15);color:#f97316">
+              <span class="material-symbols-rounded" style="font-size:14px">archive</span>
+            </div>
+            <div>
+              <div class="activity-text">11 Products have been archived.</div>
+              <span class="activity-time">1 Days ago</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(239,68,68,0.15);color:#ef4444">
+              <span class="material-symbols-rounded" style="font-size:14px">delete</span>
+            </div>
+            <div>
+              <div class="activity-text">Page "Toys" has been removed.</div>
+              <span class="activity-time">Feb 2, 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contacts -->
+      <div class="panel-section">
+        <h3>Contacts of your managers</h3>
+        <div class="contacts-list" id="contactsList">
+          <div class="contact-item">
+            <div class="contact-avatar" style="background:linear-gradient(135deg,#22c55e,#166534)">DC</div>
+            <span class="contact-name">Daniel Craig</span>
+            <span class="more-btn">⋯</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-avatar" style="background:linear-gradient(135deg,#a855f7,#7c3aed)">KM</div>
+            <span class="contact-name">Kate Morrison</span>
+            <span class="more-btn">⋯</span>
+          </div>
+          <div class="contact-item active">
+            <div class="contact-avatar" style="background:linear-gradient(135deg,#f97316,#ea580c)">ND</div>
+            <span class="contact-name">Nataniel Donowan</span>
+            <div class="contact-actions">
+              <span class="material-symbols-rounded" style="font-size:16px">videocam</span>
+              <span class="material-symbols-rounded" style="font-size:16px">call</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-avatar" style="background:linear-gradient(135deg,#3b82f6,#2563eb)">EW</div>
+            <span class="contact-name">Elisabeth Wayne</span>
+            <span class="more-btn">⋯</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-avatar" style="background:linear-gradient(135deg,#eab308,#ca8a04)">FR</div>
+            <span class="contact-name">Felicia Raspet</span>
+            <span class="more-btn">⋯</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script src="cashflow.js"></script>
+  <script src="datepicker.js"></script>
+  <script src="patrimonio.js"></script>
+  <script>
+    // ═══ PAGE SWITCHING ═══
+    (function() {
+      const navLinks = document.querySelectorAll('.sidebar-nav a');
+      const pages = {
+        'nav-overview':   { el: document.getElementById('mainContent'),       rightPanel: true },
+        'nav-cashflow':   { el: document.getElementById('cashflowContent'),   rightPanel: false },
+        'nav-patrimonio': { el: document.getElementById('patrimonioContent'), rightPanel: false },
+      };
+      const rightPanel = document.getElementById('rightPanel');
+      const dashboard = document.querySelector('.dashboard');
+      const initialized = {};
+
+      function switchTo(navId) {
+        // Hide all pages
+        Object.values(pages).forEach(p => { if (p.el) p.el.style.display = 'none'; });
+
+        const page = pages[navId];
+        if (page && page.el) {
+          page.el.style.display = 'flex';
+          rightPanel.style.display = page.rightPanel ? 'flex' : 'none';
+          dashboard.style.gridTemplateColumns = page.rightPanel ? '220px 1fr 280px' : '220px 1fr';
+        }
+
+        // Initialize modules on first visit
+        if (navId === 'nav-cashflow' && !initialized.cashflow) {
+          CashFlow.init();
+          initialized.cashflow = true;
+        } else if (navId === 'nav-cashflow') {
+          CashFlow.renderAll();
+        }
+
+        if (navId === 'nav-patrimonio' && !initialized.patrimonio) {
+          Patrimonio.init();
+          initialized.patrimonio = true;
+        } else if (navId === 'nav-patrimonio') {
+          Patrimonio.renderAll();
+        }
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          switchTo(link.id);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
